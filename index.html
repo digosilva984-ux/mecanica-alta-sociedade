@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Alta Sociedade - Sistema Mecânica</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: 'Segoe UI', sans-serif;
+    background: #0f0f0f;
+    color: white;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+}
+
+.container {
+    background: #111;
+    border: 2px solid #00ff88;
+    padding: 35px;
+    width: 380px;
+    border-radius: 15px;
+    box-shadow: 0 0 25px #00ff88;
+}
+
+h1 {
+    text-align: center;
+    color: #00ff88;
+    margin-bottom: 5px;
+}
+
+.sub {
+    text-align: center;
+    font-size: 14px;
+    color: #aaa;
+    margin-bottom: 25px;
+}
+
+input {
+    width: 100%;
+    padding: 12px;
+    margin-bottom: 15px;
+    border-radius: 8px;
+    border: none;
+    background: #1c1c1c;
+    color: white;
+    font-size: 15px;
+}
+
+input:focus {
+    outline: 2px solid #00ff88;
+}
+
+button {
+    width: 100%;
+    padding: 12px;
+    border-radius: 8px;
+    border: none;
+    background: #00ff88;
+    color: black;
+    font-weight: bold;
+    cursor: pointer;
+    font-size: 15px;
+    transition: 0.3s;
+}
+
+button:hover {
+    background: #00cc6a;
+}
+
+.resultado {
+    margin-top: 20px;
+    background: #1a1a1a;
+    padding: 15px;
+    border-radius: 10px;
+    border-left: 4px solid #00ff88;
+}
+.footer {
+    margin-top: 15px;
+    text-align: center;
+    font-size: 12px;
+    color: #666;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <h1>Alta Sociedade</h1>
+    <div class="sub">Sistema de Orçamento</div>
+
+    <input type="number" id="valor" placeholder="Valor das peças (R$)">
+    <input type="number" id="porcentagem" placeholder="Lucro desejado (%)">
+
+    <button onclick="calcular()">Calcular Valor Final</button>
+
+    <div class="resultado" id="resultado" style="display:none;"></div>
+
+    <div class="footer">© 2026 Sistema Interno</div>
+</div>
+
+<script>
+function calcular() {
+    let valor = parseFloat(document.getElementById("valor").value);
+    let porcentagem = parseFloat(document.getElementById("porcentagem").value);
+
+    if (isNaN(valor) || isNaN(porcentagem)) {
+        alert("Preencha todos os campos!");
+        return;
+    }
+
+    let lucro = valor * (porcentagem / 100);
+    let valorFinal = valor + lucro;
+
+    document.getElementById("resultado").style.display = "block";
+    document.getElementById("resultado").innerHTML = `
+        <p><strong>Custo:</strong> R$ ${valor.toLocaleString('pt-BR')}</p>
+        <p><strong>Lucro:</strong> R$ ${lucro.toLocaleString('pt-BR')}</p>
+        <p style="color:#00ff88; font-size:18px;"><strong>Valor Final:</strong> R$ ${valorFinal.toLocaleString('pt-BR')}</p>
+    `;
+}
+</script>
+
+</body>
+</html>
